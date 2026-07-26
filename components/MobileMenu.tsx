@@ -65,6 +65,13 @@ export default function MobileMenu() {
             >
               Health
             </Link>
+            <Link
+  href="/bookmarks"
+  onClick={() => setIsOpen(false)}
+  className="py-3 text-gray-700 hover:text-blue-600"
+>
+  Bookmarks
+</Link>
              {/* Search */}
 <div className="mt-4">
   <SearchForm />

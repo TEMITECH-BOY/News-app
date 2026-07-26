@@ -1,6 +1,7 @@
 import Link from "next/link";
 import SearchForm from "./SearchForm";
 import MobileMenu from "./MobileMenu";
+import ThemeToggle from "./ThemeToggle";
 
 export default function Navbar() {
   return (
@@ -47,12 +48,19 @@ export default function Navbar() {
           >
             Health
           </Link>
+          <Link
+  href="/bookmarks"
+  className="text-gray-700 hover:text-blue-600"
+>
+  Bookmarks
+</Link>
         </div>
 
         {/* Search */}
         <div className="hidden md:block">
           <SearchForm />
         </div>
+        <ThemeToggle />
 
         {/* Mobile Menu */}
         <MobileMenu />

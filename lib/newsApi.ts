@@ -1,8 +1,11 @@
-export async function getTopHeadlines(category = "general") {
+export async function getTopHeadlines(
+  category = "general",
+  page = 1
+) {
   const apiKey = process.env.GNEWS_API_KEY;
 
   const response = await fetch(
-    `https://gnews.io/api/v4/top-headlines?category=${category}&lang=en&country=us&max=10&apikey=${apiKey}`,
+    `https://gnews.io/api/v4/top-headlines?category=${category}&lang=en&country=us&max=10&page=${page}&apikey=${apiKey}`,
     {
       next: {
         revalidate: 300,
@@ -16,7 +19,6 @@ export async function getTopHeadlines(category = "general") {
 
   return response.json();
 }
-
 export async function searchNews(query: string) {
   const apiKey = process.env.GNEWS_API_KEY;
 

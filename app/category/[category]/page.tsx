@@ -1,5 +1,5 @@
 import { getTopHeadlines } from "@/lib/newsApi";
-import NewsCard from "@/components/NewsCard";
+import LoadMore from "@/components/LoadMore";
 
 type CategoryPageProps = {
   params: Promise<{
@@ -29,18 +29,15 @@ export default async function CategoryPage({
         </h1>
 
         <p className="mt-4 text-gray-600">
-          Latest news and stories from the {categoryName.toLowerCase()} category.
+          Latest news and stories from the{" "}
+          {categoryName.toLowerCase()} category.
         </p>
       </section>
 
-      <section className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {data.articles.map((article: any, index: number) => (
-          <NewsCard
-            key={`${article.url}-${index}`}
-            article={article}
-          />
-        ))}
-      </section>
+      <LoadMore
+        initialArticles={data.articles}
+        category={category}
+      />
     </main>
   );
 }

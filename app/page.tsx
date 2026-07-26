@@ -1,19 +1,19 @@
 import { getTopHeadlines } from "../lib/newsApi";
-import NewsCard from "../components/NewsCard";
+import LoadMore from "../components/LoadMore";
 
 export default async function Home() {
   const data = await getTopHeadlines();
 
   return (
-    <main className="mx-auto max-w-7xl mb-12 px-6 py-12">
-      <section className="flex flex-col  text-center item-center justify-center">
+    <main className="mx-auto mb-12 max-w-7xl px-6 py-12">
+      <section className="flex flex-col items-center justify-center text-center">
         <p className="mb-4 font-semibold uppercase tracking-wider text-blue-600">
           Stay Informed
         </p>
 
         <h1 className="text-2xl font-semibold text-gray-900 md:text-5xl">
           The Latest News,
-      <br/>
+          <br />
           All in One Place
         </h1>
 
@@ -22,7 +22,7 @@ export default async function Home() {
         </p>
       </section>
 
-      <section>
+      <section className="mt-12">
         <div className="mb-6 flex items-center justify-between">
           <h2 className="text-3xl font-bold text-gray-900">
             Latest News
@@ -33,14 +33,10 @@ export default async function Home() {
           </span>
         </div>
 
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {data.articles.map((article: any, index: number) => (
-            <NewsCard
-              key={`${article.url}-${index}`}
-              article={article}
-            />
-          ))}
-        </div>
+        <LoadMore
+          initialArticles={data.articles}
+          category="general"
+        />
       </section>
     </main>
   );
