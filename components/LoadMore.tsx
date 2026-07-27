@@ -78,12 +78,12 @@ export default function LoadMore({
       {hasMore && (
         <div className="mt-12 text-center">
           <button
-            onClick={loadMore}
-            disabled={loading}
-            className="rounded-lg bg-blue-600 px-6 py-3 font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
-          >
-            {loading ? "Loading..." : "Load More"}
-          </button>
+  onClick={loadMore}
+  disabled={loading}
+  className="rounded-lg bg-blue-600 px-6 py-3 font-semibold text-white transition hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 disabled:cursor-not-allowed disabled:opacity-50"
+>
+  {loading ? "Loading..." : "Load More"}
+</button>
         </div>
       )}
     </>
